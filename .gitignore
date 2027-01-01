@@ -29,3 +29,5 @@ backup/
 Resume/
 public/models/character.glb
 public/models/toon-trooper/
+.vercel
+.env*
