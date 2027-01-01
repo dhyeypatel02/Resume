@@ -146,39 +146,6 @@
   pointer-events: none;
   z-index: 2;
 }
-.character-hud {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 120;
-  display: flex;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(6, 19, 31, 0.72);
-  border: 1px solid rgba(34, 211, 238, 0.25);
-  backdrop-filter: blur(8px);
-}
-.hud-btn {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: rgba(230, 244, 248, 0.75);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.hud-btn:hover,
-.hud-btn.hud-active {
-  background: rgba(34, 211, 238, 0.18);
-  color: #22d3ee;
-}
 .character-hover {
   position: absolute;
   width: 280px;
@@ -300,29 +267,18 @@ h2.landing-info-h2 {
     top: 76px;
   }
   .character-model {
-    height: 50vh;
-    bottom: 145px;
+    height: 52vh;
+    bottom: 115px;
   }
   .character-model::before,
   .character-model::after {
     display: none;
   }
   .landing-info {
-    bottom: 70px;
+    bottom: 28px;
   }
 }
 @media screen and (max-width: 767px) {
-  .character-hud {
-    bottom: 14px;
-    gap: 4px;
-    padding: 5px 8px;
-    max-width: calc(100vw - 24px);
-  }
-  .hud-btn {
-    padding: 4px 9px;
-    font-size: 10px;
-    letter-spacing: 0.4px;
-  }
   .character-hover {
     width: 200px;
     height: 200px;

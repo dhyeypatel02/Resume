@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import setCharacter from "./utils/character";
@@ -21,11 +21,6 @@ const Scene = () => {
   const { setLoading } = useLoading();
 
   const characterRef = useRef<THREE.Object3D | null>(null);
-  const [mood, setMood] = useState<"happy" | "coding" | "focused">("happy");
-  const moodRef = useRef<"happy" | "coding" | "focused">("happy");
-  useEffect(() => {
-    moodRef.current = mood;
-  }, [mood]);
   useEffect(() => {
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
@@ -143,30 +138,19 @@ const Scene = () => {
           const ring1 = loadedCharacter.getObjectByName("orbitRing1");
           const ring2 = loadedCharacter.getObjectByName("orbitRing2");
           const coreGem = loadedCharacter.getObjectByName("chestCore");
-          if (ring1) ring1.rotation.z = elapsed * (moodRef.current === "coding" ? 1.4 : 0.45);
-          if (ring2) ring2.rotation.z = -elapsed * (moodRef.current === "coding" ? 1.1 : 0.35);
-          if (coreGem) coreGem.rotation.y = elapsed * (moodRef.current === "coding" ? 3.5 : 1.4);
+          if (ring1) ring1.rotation.z = elapsed * 0.45;
+          if (ring2) ring2.rotation.z = -elapsed * 0.35;
+          if (coreGem) coreGem.rotation.y = elapsed * 1.4;
 
-          // Natural periodic LED eye blink + mood expression
+          // Natural periodic LED eye blink
           const blinkCycle = elapsed % 3.8;
           const isBlinking = blinkCycle > 3.65;
           const eyeL = loadedCharacter.getObjectByName("eyeL");
           const eyeR = loadedCharacter.getObjectByName("eyeR");
-          const smile = loadedCharacter.getObjectByName("ledSmile");
           if (eyeL && eyeR) {
-            const moodEyeY = moodRef.current === "focused" ? 0.55 : 1;
-            const targetY = isBlinking ? 0.12 : moodEyeY;
+            const targetY = isBlinking ? 0.12 : 1;
             eyeL.scale.y = THREE.MathUtils.lerp(eyeL.scale.y, targetY, 0.35);
             eyeR.scale.y = THREE.MathUtils.lerp(eyeR.scale.y, targetY, 0.35);
-          }
-          if (smile) {
-            const targetSmileY =
-              moodRef.current === "happy"
-                ? 0.78
-                : moodRef.current === "coding"
-                ? 0.55
-                : 0.2;
-            smile.scale.y = THREE.MathUtils.lerp(smile.scale.y, targetSmileY, 0.15);
           }
         }
         if (mixer) {
@@ -219,21 +203,6 @@ const Scene = () => {
             onClick={triggerSpin}
             title="Click to spin!"
           ></div>
-        </div>
-        <div className="character-hud" data-cursor="disable">
-          {(["happy", "coding", "focused"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              className={`hud-btn ${mood === m ? "hud-active" : ""}`}
-              onClick={() => setMood(m)}
-            >
-              {m}
-            </button>
-          ))}
-          <button type="button" className="hud-btn" onClick={triggerSpin}>
-            spin 360°
-          </button>
         </div>
       </div>
     </>
